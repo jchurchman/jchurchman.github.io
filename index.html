@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joe Churchman, software engineer</title>
+  <meta name="description" content="I build interfaces that simplify complex systems for the people who rely on them. Projects and case studies by Joe Churchman.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- The header and footer are the same on every page. Change one, change them all. -->
+  <header class="site-header band">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="wrap">
+      <a class="site-name" href="/">Joe Churchman</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#agents">Working with agents</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero band">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>I build interfaces that simplify complex systems for the people who rely on them.</h1>
+          <p>I’m a UI engineer first, and I go below the UI when the product needs it. I’m looking for a senior or lead role: front end focused, with room to stretch into the back end.</p>
+          <div class="actions">
+            <a class="button" href="#work">See the work</a>
+            <a href="https://linkedin.com/in/joe-churchman" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="diagram">
+          <svg class="diagram-wide" viewBox="0 0 600 430" role="img" aria-label="Diagram: one file, tour.yaml, drives four simulated windows. IDE and Status are on top, Terminal and Tail Logs are below.">
+            <path d="M140 215h267M196 110v210M196 110h28M196 320h28M407 110v210M407 110h11M407 320h11" fill="none" stroke="#F0A27A" stroke-width="2"/>
+            <circle cx="196" cy="215" r="5" fill="#F0A27A"/>
+            <circle cx="407" cy="215" r="5" fill="#F0A27A"/>
+            <use href="/images/tour-diagram.svg#file" x="4" y="135"/>
+            <use href="/images/tour-diagram.svg#ide" x="224" y="20"/>
+            <use href="/images/tour-diagram.svg#status" x="418" y="20"/>
+            <use href="/images/tour-diagram.svg#terminal" x="224" y="230"/>
+            <use href="/images/tour-diagram.svg#logs" x="418" y="230"/>
+          </svg>
+          <svg class="diagram-narrow" viewBox="0 0 364 582" role="img" aria-label="Diagram: one file, tour.yaml, drives four simulated windows. IDE and Status are on top, Terminal and Tail Logs are below.">
+            <path d="M182 162v338M174 290h16M174 500h16" fill="none" stroke="#F0A27A" stroke-width="2"/>
+            <use href="/images/tour-diagram.svg#file" x="114" y="2"/>
+            <use href="/images/tour-diagram.svg#ide" x="2" y="200"/>
+            <use href="/images/tour-diagram.svg#status" x="190" y="200"/>
+            <use href="/images/tour-diagram.svg#terminal" x="2" y="400"/>
+            <use href="/images/tour-diagram.svg#logs" x="190" y="400"/>
+          </svg>
+          <figcaption>The Product Tour: one file runs four windows, in order.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap sections">
+      <section class="section" id="work">
+        <h2>MyDecisive.ai</h2>
+        <p class="section-intro">Lead Full Stack Software Engineer, 2024 to 2026. I did nearly all the front-end work at an observability startup.</p>
+        <article class="card card-lead">
+          <div>
+            <h3>Product Tour</h3>
+            <p class="pitch">Asked for one product demo, I built a framework that runs tours from config files. Product went on to write two tours without an engineer.</p>
+            <p class="note">About 100 weekly active users, 5 to 7 minutes a visit, by my engineering manager’s estimate. React, TypeScript, YAML.</p>
+            <div class="card-links">
+              <a href="/product-tour/">Read the case study</a>
+              <a href="https://demo.mydecisive.ai/" target="_blank" rel="noopener">Take the tour<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+          <figure class="code">
+            <pre><code><span>title: Start the pipeline
+</span><span>animation:
+</span><span class="lit">  - simulator: terminal
+</span><span class="lit">    kind: enter_command
+</span><span>  - simulator: status
+</span><span>    kind: add_services
+</span><span>  - simulator: logs
+</span><span>    kind: stream
+</span></code></pre>
+            <figcaption class="note">The shape of a step, simplified. Product writes these.</figcaption>
+          </figure>
+        </article>
+        <div class="cards">
+          <article class="card">
+            <h3>Configuration redesign</h3>
+            <p>I made the case for keywords instead of custom handler code, so people could automate their telemetry by declaring “if this, then that”.</p>
+            <p class="note">Go, Kubernetes CRDs, event driven architecture</p>
+            <div class="card-links">
+              <a href="/configuration-redesign/">Read the redesign case study</a>
+              <a href="https://github.com/mydecisive/mdai-operator/pull/3" target="_blank" rel="noopener">Read my first proposal<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Octant UI</h3>
+            <p>The platform console I led. When the CEO needed a demo for sales calls, I built a fully mocked version in a couple of hours.</p>
+            <p class="note">React, TypeScript, Zustand, Connect RPC</p>
+            <div class="card-links">
+              <a href="https://mydecisive.github.io/octant-ui/" target="_blank" rel="noopener">Try the mocked console<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a href="https://github.com/mydecisive/octant-ui" target="_blank" rel="noopener">See the Octant UI code<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>On my own bench</h2>
+        <p class="section-intro">I write the requirements, AI agents write much of the code, and I review every pull request.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>tropes</h3>
+            <p>Sign-in, tables, boards and other common UI flows, built from config as accessible Web Components.</p>
+            <p class="note">TypeScript, no framework</p>
+          </article>
+          <article class="card">
+            <h3>Pious Guy Puzzle</h3>
+            <p>A real-time tile puzzle for the browser, in the tradition of Chip’s Challenge, with its own look and levels.</p>
+            <p class="note">TypeScript and canvas, no engine</p>
+            <div class="card-links">
+              <a href="https://github.com/jchurchman/pious-guy-puzzle" target="_blank" rel="noopener">See the Pious Guy code<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>XWA Squad Builder</h3>
+            <p>An unofficial squad builder for the X-Wing Miniatures Game, using X-Wing Alliance points and rules.</p>
+            <p class="note">React, TypeScript, Go, Connect RPC</p>
+            <div class="card-links">
+              <a href="https://github.com/jchurchman/xwa-squad-builder" target="_blank" rel="noopener">See the Squad Builder code<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        <article class="card band" id="agents">
+          <h3>Working with agents</h3>
+          <p>To test tropes, I had an agent build an app with nothing but the package and its docs. It logged 24 findings. I decided which ones changed the design.</p>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Before MyDecisive</h2>
+        <div class="ruled">
+          <div>
+            <h3>New Relic</h3>
+            <p class="note">Senior Software Engineer, 2022 to 2024</p>
+            <p>Built a drill-down Sankey of network traffic, and took an entity map from proof of concept to every APM customer.</p>
+          </div>
+          <div>
+            <h3>Daimler Trucks</h3>
+            <p class="note">Front-End Developer, 2019 and 2021</p>
+            <p>Built a simulator for truck electronics. Testing a configuration went from hours on a truck to near-instant in the browser.</p>
+          </div>
+          <div>
+            <h3>HP</h3>
+            <p class="note">Front-End Developer, 2020 to 2021</p>
+            <p>Sole UI engineer on the main customer site. Built locale routing for more than 75 region and language pairs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-about" id="about">
+        <div>
+          <h2>Metal, dirt, then software</h2>
+          <p>I studied jewelry and metalsmithing, and spent more than 12 years in construction. It’s all been the same process: take an idea, refine it, build it.</p>
+        </div>
+        <img src="/images/bench-tools.svg" width="190" height="146" alt="Drawing of jeweler’s tools on a bench: a hammer, a ring mandrel, a file and a copper disc">
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer band">
+    <div class="wrap">
+      <span>Joe Churchman</span>
+      <nav aria-label="Elsewhere">
+        <ul>
+          <li><a href="https://linkedin.com/in/joe-churchman" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/jchurchman" target="_blank" rel="noopener">GitHub: jchurchman<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/decisiveJoe" target="_blank" rel="noopener">MyDecisive commits: decisiveJoe<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

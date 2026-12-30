@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration redesign case study | Joe Churchman</title>
+  <meta name="description" content="How Joe Churchman made the case for plain keywords instead of custom code, so people could automate their telemetry with if/then rules.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- The header and footer are the same on every page. Change one, change them all. -->
+  <header class="site-header band">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="wrap">
+      <a class="site-name" href="/">Joe Churchman</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#agents">Working with agents</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero band">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>If this, then that, without writing code</h1>
+          <p>MyDecisive’s platform was going to ask people to write and compile their own code to automate their telemetry. I made the case for a config file with plain keywords instead.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/mydecisive/mdai-operator/blob/main/docs/rules.md" target="_blank" rel="noopener">See the config today<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="https://github.com/mydecisive/mdai-operator/pull/3" target="_blank" rel="noopener">Read my first proposal<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Diagram: one rule. When there are too many logs, then two actions can run: addToSet and callWebhook.">
+            <path d="M172 150h34M206 75v150M206 75h22M206 225h22" fill="none" stroke="#F0A27A" stroke-width="2"/>
+            <circle cx="206" cy="150" r="5" fill="#F0A27A"/>
+            <rect x="2" y="95" width="170" height="110" rx="5" stroke="#F0A27A" stroke-width="2.5"/>
+            <path d="M2 129h170" stroke="#F0A27A" stroke-width="1.5"/>
+            <text x="16" y="119" font-size="18" font-weight="700" fill="currentColor">When</text>
+            <text x="16" y="173" font-size="18" fill="currentColor">Too many logs</text>
+            <rect x="228" y="20" width="190" height="110" rx="5" stroke="#8FBDB1" stroke-width="1.5"/>
+            <path d="M228 54h190" stroke="#8FBDB1" stroke-width="1.5"/>
+            <text x="242" y="44" font-size="18" font-weight="700" fill="currentColor">Then</text>
+            <text x="242" y="98" font-size="18" font-family="IBM Plex Mono, ui-monospace, monospace" fill="currentColor">addToSet</text>
+            <rect x="228" y="170" width="190" height="110" rx="5" stroke="#8FBDB1" stroke-width="1.5"/>
+            <path d="M228 204h190" stroke="#8FBDB1" stroke-width="1.5"/>
+            <text x="242" y="194" font-size="18" font-weight="700" fill="currentColor">Then</text>
+            <text x="242" y="248" font-size="18" font-family="IBM Plex Mono, ui-monospace, monospace" fill="currentColor">callWebhook</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap sections">
+      <section class="split">
+        <h2>My role</h2>
+        <div class="prose">
+          <p>I proposed the redesign, wrote the plan for its if/then rules, and built the first proof of concept, which was my first Go code. The engineering team shaped it with me and wrote much of the final version.</p>
+        </div>
+      </section>
+
+      <section class="split">
+        <h2>The plan was custom code</h2>
+        <div class="prose">
+          <p>To react to an event, such as a service sending too many logs, a user would have written a handler, compiled it to WebAssembly, and named that function in the config. Everyone would have had to be a programmer before they could automate anything.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Say what should happen</h2>
+        <div class="split">
+          <figure class="code">
+            <pre><code><span>event: too-many-logs
+</span><span class="lit">run: handleNoisyService
+</span></code></pre>
+            <figcaption class="note"><strong>The plan:</strong> name a function that you write yourself. Simplified.</figcaption>
+          </figure>
+          <figure class="code">
+            <pre><code><span>when:
+</span><span>  alert: too-many-logs
+</span><span>then:
+</span><span class="lit">  - addToSet:
+</span><span class="lit">      set: noisy_services
+</span><span class="lit">      value: ${trigger:service}
+</span></code></pre>
+            <figcaption class="note"><strong>The redesign:</strong> say when, then what. Simplified.</figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>Each common operation got its own keyword, tied to a typed variable. Anything more unusual could go to a webhook the user hosts.</p>
+        </div>
+      </section>
+
+      <section class="split">
+        <h2>The hard part: taking on the work ourselves</h2>
+        <div class="prose">
+          <p>If users can’t write handlers, we have to build every operation they need. My colleagues raised that, and it was a fair concern.</p>
+          <p>My view was that having to write handlers would keep people from adopting the platform at all. We talked it through as an engineering group, and keywords won.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What shipped</h2>
+        <ol class="ruled">
+          <li>
+            <h3>January 2025</h3>
+            <p>I drafted the new structure. A colleague based the version that merged on my third draft.</p>
+            <div class="card-links">
+              <a href="https://github.com/mydecisive/mdai-operator/pull/3" target="_blank" rel="noopener">First draft<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a href="https://github.com/mydecisive/mdai-operator/pull/7" target="_blank" rel="noopener">Third draft<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a href="https://github.com/mydecisive/mdai-operator/pull/9" target="_blank" rel="noopener">Merged version<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li>
+            <h3>August 2025</h3>
+            <p>The when/then rules from my plan went in, coded by a teammate.</p>
+            <div class="card-links">
+              <a href="https://github.com/mydecisive/mdai-operator/pull/141" target="_blank" rel="noopener">The when/then rules<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li>
+            <h3>September 2025</h3>
+            <p>I wrote the engine that fills in placeholders, like the service name in the sample.</p>
+            <div class="card-links">
+              <a href="https://github.com/mydecisive/mdai-data-core/pull/28" target="_blank" rel="noopener">The placeholder engine<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </li>
+        </ol>
+        <div class="prose">
+          <p>Teammates could write automations without help, and a couple of customers tried it in proofs of concept.</p>
+        </div>
+      </section>
+
+      <aside class="card" aria-labelledby="events">
+        <h2 id="events">The events underneath</h2>
+        <div class="prose">
+          <p>Rules need events to react to. I built a proof of concept for that in Go on RabbitMQ, and the backend engineers moved it to NATS JetStream. The broker shipped. Separate workers were deferred until scale called for them.</p>
+        </div>
+      </aside>
+
+      <section class="split">
+        <h2>What I would add next</h2>
+        <div class="prose">
+          <p>Someone still has to write a Prometheus query to say how many logs is too many. That’s the next big technical hurdle. I’d love to put something simpler over it, in the config or in the UI.</p>
+        </div>
+      </section>
+
+      <a class="more" href="/#work"><strong>See the rest of my work</strong> <span>MyDecisive and personal projects</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer band">
+    <div class="wrap">
+      <span>Joe Churchman</span>
+      <nav aria-label="Elsewhere">
+        <ul>
+          <li><a href="https://linkedin.com/in/joe-churchman" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/jchurchman" target="_blank" rel="noopener">GitHub: jchurchman<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/decisiveJoe" target="_blank" rel="noopener">MyDecisive commits: decisiveJoe<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

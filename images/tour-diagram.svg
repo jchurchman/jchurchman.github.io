@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The parts of the Product Tour diagram. Pages place them with <use>.
+       Shapes without a fill, and "currentColor" text, are colored by .diagram in styles.css. -->
+  <defs>
+    <g id="file">
+      <path d="M0 0h108l28 28v132H0z" stroke="#F0A27A" stroke-width="2.5"/>
+      <path d="M108 0v28h28" fill="none" stroke="#F0A27A" stroke-width="2.5"/>
+      <text x="12" y="26" font-size="16" font-weight="700" fill="currentColor">tour.yaml</text>
+      <path d="M14 52h58M26 72h84M26 92h68M14 116h50M26 136h90" fill="none" stroke="#8FBDB1" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="ide">
+      <rect width="172" height="180" rx="5" stroke="#8FBDB1" stroke-width="1.5"/>
+      <path d="M0 30h172" stroke="#8FBDB1" stroke-width="1.5"/>
+      <text x="12" y="21" font-size="16" font-weight="700" fill="currentColor">IDE</text>
+      <path d="M1 82h170v44H1z" fill="#F0A27A" opacity=".22"/>
+      <path d="M14 50h60M26 70h86M26 140h72M14 160h48" fill="none" stroke="#8FBDB1" stroke-width="5" stroke-linecap="round"/>
+      <path d="M38 94h104M38 114h78" fill="none" stroke="#F0A27A" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="status">
+      <rect width="172" height="180" rx="5" stroke="#8FBDB1" stroke-width="1.5"/>
+      <path d="M0 30h172" stroke="#8FBDB1" stroke-width="1.5"/>
+      <text x="12" y="21" font-size="16" font-weight="700" fill="currentColor">Status</text>
+      <text x="12" y="52" font-size="13" fill="#8FBDB1">Name</text>
+      <text x="104" y="52" font-size="13" fill="#8FBDB1">Status</text>
+      <path d="M14 70h66M106 70h44M14 90h66M106 90h44M14 110h66M106 110h44M14 130h66M106 130h44" fill="none" stroke="#8FBDB1" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 152h74M106 152h44" fill="none" stroke="#F0A27A" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="terminal">
+      <rect width="172" height="180" rx="5" stroke="#F0A27A" stroke-width="2.5"/>
+      <path d="M0 30h172" stroke="#F0A27A" stroke-width="1.5"/>
+      <text x="12" y="21" font-size="16" font-weight="700" fill="currentColor">Terminal</text>
+      <text x="12" y="54" font-size="14" font-family="IBM Plex Mono, ui-monospace, monospace" fill="currentColor">$</text>
+      <path d="M28 50h116" fill="none" stroke="#F0A27A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 74h90M14 94h122M14 114h70" fill="none" stroke="#8FBDB1" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 128h9v16h-9z" fill="currentColor"/>
+    </g>
+    <g id="logs">
+      <rect width="172" height="180" rx="5" stroke="#8FBDB1" stroke-width="1.5"/>
+      <path d="M0 30h172" stroke="#8FBDB1" stroke-width="1.5"/>
+      <text x="12" y="21" font-size="16" font-weight="700" fill="currentColor">Tail Logs</text>
+      <path d="M14 48h24M14 63h24M14 78h24M14 93h24M14 108h24M14 123h24M14 138h24M14 153h24M14 168h24" fill="none" stroke="#F0A27A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M46 48h98M46 63h70M46 78h108M46 93h84M46 108h60M46 123h102M46 138h76M46 153h92M46 168h66" fill="none" stroke="#8FBDB1" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>

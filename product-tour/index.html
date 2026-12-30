@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDAI Product Tour case study | Joe Churchman</title>
+  <meta name="description" content="Asked for one product demo, Joe Churchman built a framework that runs interactive tours from config files.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- The header and footer are the same on every page. Change one, change them all. -->
+  <header class="site-header band">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="wrap">
+      <a class="site-name" href="/">Joe Churchman</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#agents">Working with agents</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero band">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Asked for one demo, I built a way to make them</h1>
+          <p>MyDecisive’s product tour walks people through the platform in four simulated windows. Each tour is a config file, so Product could write new ones without an engineer.</p>
+          <div class="actions">
+            <a class="button" href="https://demo.mydecisive.ai/" target="_blank" rel="noopener">Take the tour<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="https://github.com/mydecisive/mdai-product-tour" target="_blank" rel="noopener">Read the code<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="diagram">
+          <svg class="diagram-wide" viewBox="0 0 600 430" role="img" aria-label="Diagram: one file, tour.yaml, drives four simulated windows. IDE and Status are on top, Terminal and Tail Logs are below.">
+            <path d="M140 215h267M196 110v210M196 110h28M196 320h28M407 110v210M407 110h11M407 320h11" fill="none" stroke="#F0A27A" stroke-width="2"/>
+            <circle cx="196" cy="215" r="5" fill="#F0A27A"/>
+            <circle cx="407" cy="215" r="5" fill="#F0A27A"/>
+            <use href="/images/tour-diagram.svg#file" x="4" y="135"/>
+            <use href="/images/tour-diagram.svg#ide" x="224" y="20"/>
+            <use href="/images/tour-diagram.svg#status" x="418" y="20"/>
+            <use href="/images/tour-diagram.svg#terminal" x="224" y="230"/>
+            <use href="/images/tour-diagram.svg#logs" x="418" y="230"/>
+          </svg>
+          <svg class="diagram-narrow" viewBox="0 0 364 582" role="img" aria-label="Diagram: one file, tour.yaml, drives four simulated windows. IDE and Status are on top, Terminal and Tail Logs are below.">
+            <path d="M182 162v338M174 290h16M174 500h16" fill="none" stroke="#F0A27A" stroke-width="2"/>
+            <use href="/images/tour-diagram.svg#file" x="114" y="2"/>
+            <use href="/images/tour-diagram.svg#ide" x="2" y="200"/>
+            <use href="/images/tour-diagram.svg#status" x="190" y="200"/>
+            <use href="/images/tour-diagram.svg#terminal" x="2" y="400"/>
+            <use href="/images/tour-diagram.svg#logs" x="190" y="400"/>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap sections">
+      <section class="section" aria-label="Results and role">
+        <ul class="ruled stats">
+          <li><strong>2 tours</strong> <span class="note">written by Product on their own</span></li>
+          <li><strong>About 100</strong> <span class="note">weekly active users</span></li>
+          <li><strong>5 to 7 minutes</strong> <span class="note">average visit</span></li>
+        </ul>
+        <p class="note">Usage is my engineering manager’s estimate. My role: I designed and built the framework and wrote the first tours. React, TypeScript, MUI.</p>
+      </section>
+
+      <!-- RECORDING SLOT. To show the walk-through:
+           1. Save the video as site/product-tour/tour.mp4
+           2. Save a still frame from it as site/product-tour/tour-poster.png
+           3. Delete the START and END lines below, and describe what the video shows in the caption.
+           It waits for a click to play, so it never moves on its own. -->
+      <!-- START
+      <figure class="recording">
+        <video src="tour.mp4" poster="tour-poster.png" aria-label="Recording of the product tour" controls muted loop playsinline preload="metadata"></video>
+        <figcaption class="note">A walk through one tour.</figcaption>
+      </figure>
+      END -->
+
+      <section class="split">
+        <h2>Animated code, not video</h2>
+        <div class="prose">
+          <p>The team debated making the tour from videos or GIFs. I suggested animating it in TypeScript. It would be the easiest to update, and nobody would have to redo post-production each time the product changed.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="split">
+          <h2>How a step plays</h2>
+          <div class="prose">
+            <p>A step is a list of actions. The player takes them one at a time, and each action changes only the window it names.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <ol>
+            <li><strong>Terminal</strong> <span class="track"><span class="action">Types a command</span></span></li>
+            <li><strong>Status</strong> <span class="track"><span class="action">New service</span></span></li>
+            <li><strong>Tail Logs</strong> <span class="track"><span class="action">Streams its logs</span></span></li>
+          </ol>
+          <p class="dimension"><span>One step. Order is exact, lengths are not to scale.</span></p>
+        </div>
+      </section>
+
+      <section class="split">
+        <div class="prose">
+          <h2>The hard part: update one window, leave the rest alone</h2>
+          <p>An update in one window could not refresh another. React context would have re-rendered the whole tree, and I didn’t want a heavy state library for this.</p>
+          <p>So I wrote a class. It’s created once, and it owns the state, the timing and the transitions. Only the parts that change re-render.</p>
+        </div>
+        <figure class="code">
+          <pre><code><span>title: Start the pipeline
+</span><span>animation:
+</span><span class="lit">  - simulator: terminal
+</span><span class="lit">    kind: enter_command
+</span><span>  - simulator: status
+</span><span>    kind: add_services
+</span><span>  - simulator: logs
+</span><span>    kind: stream
+</span></code></pre>
+          <figcaption class="note">A step, simplified. Each action names its window.</figcaption>
+        </figure>
+      </section>
+
+      <section class="split">
+        <h2>What I would change</h2>
+        <div class="prose">
+          <p>The config got too long. Every tour was heavily customized, so the files grew. I’d look for a smaller set of building blocks.</p>
+          <p>I had also hoped to keep markup out of the files, so that Product never had to write any. Markup went into one tour in the end, because the steps needed so many text formats.</p>
+        </div>
+      </section>
+
+      <a class="more" href="/configuration-redesign/"><strong>Next: Configuration redesign</strong> <span>Keywords instead of custom code</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer band">
+    <div class="wrap">
+      <span>Joe Churchman</span>
+      <nav aria-label="Elsewhere">
+        <ul>
+          <li><a href="https://linkedin.com/in/joe-churchman" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/jchurchman" target="_blank" rel="noopener">GitHub: jchurchman<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/decisiveJoe" target="_blank" rel="noopener">MyDecisive commits: decisiveJoe<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
